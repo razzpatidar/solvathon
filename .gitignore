@@ -1,0 +1,87 @@
+# =========================
+# ChitraKala — .gitignore
+# Python · uv · Streamlit · ID-SAS-001 Assurance Harness
+# =========================
+
+# --- Python bytecode & runtime caches ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# --- Virtual environments & uv ---
+# Keep pyproject.toml, requirements.txt, and uv.lock tracked!
+.venv/
+venv/
+env/
+ENV/
+.uv-cache/
+*.egg-info/
+*.egg
+pip-wheel-metadata/
+
+# --- Packaging & build outputs ---
+dist/
+build/
+*.wheel
+*.whl
+
+# --- Test, coverage & linter caches ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+nosetests.xml
+mutants/
+
+# --- Streamlit secrets (keep .streamlit/config.toml tracked!) ---
+.streamlit/secrets.toml
+
+# --- Secrets & local environment files ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Generated demo outputs & compressed exports ---
+# Allow tiny intentional test fixtures under tests/fixtures/
+*.npz
+!tests/fixtures/*.npz
+figures_out/
+exports/
+tmp/
+temp/
+
+# --- Assurance harness runtime outputs ---
+# Keep assurance/*.json, tools/, docs/, and ci/ tracked!
+artifacts/
+
+# --- Logs & temporary files ---
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# --- Microsoft Office lock files (for Rules .docx etc.) ---
+~$*.docx
+~$*.xlsx
+~$*.pptx
+~*.tmp
+
+# --- Jupyter (if used for scratch experiments) ---
+.ipynb_checkpoints/
+
+# --- Windows / macOS / IDE metadata ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/
