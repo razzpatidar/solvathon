@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class TestIntegrationAndPerf(unittest.TestCase):
     def test_streamlit_tabs_state_and_wipe_req_ui_001(self) -> None:
         # traces: REQ-UI-001
-        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60)
+        at = AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=60)
         at.run()
         self.assertFalse(at.exception, msg=f"Initial render raised: {at.exception}")
 

@@ -24,14 +24,14 @@ Direct dependencies are declared in `pyproject.toml` and `requirements.txt`. Exa
 | `MATH_CORE` | `math_core/__init__.py`, `types.py`, `svd_engine.py`, `codec.py`, `dct_engine.py`, `color_space.py`, `metrics.py` | `ID-AL2` | `security_sensitive`, `mutation_sensitive`, `integration_required` | Authoritative math, optimality checks, and `CKZ1` binary deserialization |
 | `INPUT_BOUNDARY` | `math_core/samples.py`, `ui/wipe.py` | `ID-AL2` | `security_sensitive`, `integration_required` | Untrusted image uploads and inline comparison HTML rendered in `st.iframe` |
 | `BUILD_VERIFY` | `verify_math.py`, `tools/project_checks.py`, `pyproject.toml`, `requirements.txt`, `uv.lock` | `ID-AL2` | - | Build packaging (`dist/chitrakala.zip`), dependency lock, verification checks |
-| `APP_UI` | `app.py`, `ui/__init__.py`, `ui/charts.py`, `ui/tabs/*` | `ID-AL3` | `integration_required` | Thin Streamlit orchestration, caching, lazy tab routing, plotting |
+| `APP_UI` | `streamlit_app.py`, `ui/__init__.py`, `ui/charts.py`, `ui/tabs/*` | `ID-AL3` | `integration_required` | Thin Streamlit orchestration, caching, lazy tab routing, plotting |
 | `UI_THEME` | `ui/styles.py`, `.streamlit/config.toml` | `ID-AL4` | - | Light projector theme CSS and server defaults |
 
 No module is classified `ID-AL1` because the app is a single-user offline loopback demo with no auth, payments, secrets, or persistent database. If exposed on a shared network or given multi-user auth, escalate the input and access boundary to `ID-AL1`.
 
 ## 3. Architecture
 
-Strict three-layer separation: pure math and codecs in `math_core/`, thin UI in `app.py` and `ui/`, independent verification in `tests/` and `verify_math.py`.
+Strict three-layer separation: pure math and codecs in `math_core/`, thin UI in `streamlit_app.py` and `ui/`, independent verification in `tests/` and `verify_math.py`.
 
 ```mermaid
 flowchart TD
@@ -95,7 +95,7 @@ flowchart TD
 - Band-grouped zigzag ordering before `zlib` compression so trailing AC zeros sit contiguously.
 - Three-way rate-distortion sweep precomputes forward DCT once and compares `CKZ1 SVD`, `8x8 Block DCT (zlib)`, and real `libjpeg` (`DCT + RLE + Huffman`).
 
-### 4.5 Streamlit State & Lazy Routing (`app.py`)
+### 4.5 Streamlit State & Lazy Routing (`streamlit_app.py`)
 - Horizontal radio styled as underline tabs executes only the active tab per rerun.
 - `@st.cache_data` keys on image SHA-256 rather than hashing pixel arrays; sample buffers are read-only (`flags.writeable = False`).
 - `image_key` tracks `sha256:max_dim` so rank `k` stays preserved when switching `RGB <-> YCbCr <-> Grayscale` on the same image, and clamps cleanly when resolution changes.
@@ -134,7 +134,7 @@ Cross-platform checks in `assurance/config.json` invoke `uv run --no-sync python
 │   ├── CODEOWNERS
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── .streamlit/config.toml
-├── app.py
+├── streamlit_app.py
 ├── verify_math.py
 ├── pyproject.toml / requirements.txt / uv.lock
 ├── renovate.json

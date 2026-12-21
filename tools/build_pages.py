@@ -157,7 +157,7 @@ def build_site(figures_dir: Path, report_path: Path, out_dir: Path, version: str
     <div class="note">
       This static page is generated automatically from CI via <code>verify_math.py --export-figures</code>.
       GitHub Pages cannot execute a Python Streamlit server; to run the interactive 5-tab app locally:
-      <code>uv sync --locked --python 3.15</code> then <code>uv run --no-sync streamlit run app.py</code>.
+      <code>uv sync --locked --python 3.15</code> then <code>uv run --no-sync streamlit run streamlit_app.py</code>.
     </div>
 
     <section>

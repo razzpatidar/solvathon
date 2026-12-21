@@ -17,6 +17,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
   - Float64 MSE, RMSE, PSNR, `L_inf` max error, separable Gaussian-window SSIM, and separated transform-domain norm checks.
   - Six offline procedural test images (`Synthetic Landscape`, `Geometric Emblem`, `Typography & Grid`, `Checkerboard & Stripes`, `Zone Plate Chart`, `White Noise Control`) with read-only arrays.
 - Hardened untrusted input guards: 15 MB upload cap, PNG/JPEG/BMP/WEBP allowlist, 25 MP pixel limit, EXIF orientation handling, RGBA-to-white compositing, `CKZ1` structural/CRC32/length validation, and base64-only offline wipe curtain HTML (`st.iframe`).
-- Five-tab Streamlit interface (`app.py`, `ui/`) with lazy active-tab routing, SHA-256 keyed caching, persistent `k` across color spaces, live `CKZ1` header inspector and upload decoder, and three-way rate-distortion plots.
+- Five-tab Streamlit interface (`streamlit_app.py`, `ui/`) with lazy active-tab routing, SHA-256 keyed caching, persistent `k` across color spaces, live `CKZ1` header inspector and upload decoder, and three-way rate-distortion plots.
 - Standalone verification CLI (`verify_math.py`, 9 numerical checks plus `--export-figures`), unit/property/security/integration test suite (`tests/`), and ID-SAS-001 metadata (`assurance/`, `tools/project_checks.py`).
 - GitHub Actions CI, static GitHub Pages report publisher (`tools/build_pages.py`), Renovate config, PR/issue templates, and project documentation.

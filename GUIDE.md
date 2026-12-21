@@ -9,7 +9,7 @@ Name meaning: *Chitra* (image) + *Kala* (art and component/fraction), matching r
 
 ```powershell
 # Interactive web app (127.0.0.1:8501)
-uv run --no-sync streamlit run app.py
+uv run --no-sync streamlit run streamlit_app.py
 
 # Standalone numerical proof (9 checks)
 uv run --no-sync python verify_math.py
