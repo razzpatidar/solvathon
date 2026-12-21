@@ -138,8 +138,8 @@ On **GitHub Pro**, Pages can be published from a **private repository**, though 
 
 ## Authors
 
-- **<Author 1>** (`@<github-username>`) - architecture, `CKZ1` codec, security boundaries, UI, CI/CD
-- **<Author 2>** (`@<collaborator-username>`) - mathematical fundamentals (SVD, Eckart-Young, 2D-DCT, BT.601)
+- **<Author 1>** (`@razzpatidar`) - architecture, `CKZ1` codec, security boundaries, UI, CI/CD
+- **<Author 2>** (`@mradulsatsangi`) - mathematical fundamentals (SVD, Eckart-Young, 2D-DCT, BT.601)
 
 ## License
 
