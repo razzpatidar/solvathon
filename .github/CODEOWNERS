@@ -1,0 +1,16 @@
+# Default repository owner
+* @razzpatidar
+
+# Math fundamentals (co-owned)
+/math_core/ @mradulsatsangi @razzpatidar
+/verify_math.py @mradulsatsangi @razzpatidar
+/tests/test_svd_math.py @mradulsatsangi @razzpatidar
+/tests/test_dct_color.py @mradulsatsangi @razzpatidar
+/tests/test_metrics.py @mradulsatsangi @razzpatidar
+
+# Security boundaries, codec, CI, and assurance metadata (last match wins)
+/math_core/codec.py @razzpatidar
+/math_core/samples.py @razzpatidar
+/ui/wipe.py @razzpatidar
+/assurance/ @razzpatidar
+/.github/ @razzpatidar

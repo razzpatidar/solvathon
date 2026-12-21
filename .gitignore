@@ -1,5 +1,5 @@
 # =========================
-# ChitraKala — .gitignore
+# ChitraKala - .gitignore
 # Python · uv · Streamlit · ID-SAS-001 Assurance Harness
 # =========================
 
@@ -52,8 +52,11 @@ mutants/
 # --- Generated demo outputs & compressed exports ---
 # Allow tiny intentional test fixtures under tests/fixtures/
 *.npz
+*.ckz
 !tests/fixtures/*.npz
+!tests/fixtures/*.ckz
 figures_out/
+site/
 exports/
 tmp/
 temp/
@@ -61,6 +64,7 @@ temp/
 # --- Assurance harness runtime outputs ---
 # Keep assurance/*.json, tools/, docs/, and ci/ tracked!
 artifacts/
+release/
 
 # --- Logs & temporary files ---
 *.log

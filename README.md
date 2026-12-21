@@ -1,50 +1,83 @@
-# Insidious Development · Assurance Harness
+# ChitraKala
 
-A reusable, risk-based coding-agent harness based on **ID-SAS-001 v0.1 Draft**, with deterministic Python evidence gates and human sign-offs. It is **not** certification or a proof of correctness. Specific agent setup is in the root instruction file.
+Version `1.0.0`
 
-## Integrate into an existing repository
+ChitraKala is an offline Python and Streamlit application for image compression using matrix mathematics, built for the IIST National Mathematics Day Celebration 2026 (Math Solvathon).
 
-1. Back up existing agent instructions/config and **merge rather than overwrite** `.gitignore`, `.claude`, `.codex`, `.agents`, `CLAUDE.md` or `AGENTS.md`.
-2. Copy harness contents to Git repository root. Python 3.10+ required for tooling. No Python packages required.
-3. Read `docs/assurance/ID-SAS-001.md` and `docs/assurance/WORKFLOW.md`.
-4. Edit `assurance/config.json`: real project name, **module-based** levels, source globs and exact build/test commands. `config.example.json` illustrates fields, not a ready-to-use deployment.
-5. Fill `assurance/requirements.json` and `assurance/traceability.json` for ID-AL1/2. Source and test paths must exist; test files must reference requirement IDs.
-6. Complete `docs/assurance/project` docs, with independently reviewed status, and record real human reviews in `assurance/approvals.json` for releases.
-7. Configure exact `build_artifacts` outputs and optional `test_quality` / `mutation` / `fault` check commands where applicable. A critical release with no declared build artifact is BLOCKED. Commit review-scope changes first, then run `python3 tools/assurance.py doctor`, `python3 tools/assurance.py run`, then `python3 tools/assurance.py check --stage pr --run <RUN_PATH>`.
-8. Install `ci/Jenkinsfile.assurance` or `ci/gitea-actions.assurance.yml` as appropriate, require its gate in branch protection, and retain artifacts.
-9. To generate release evidence: `python3 tools/assurance.py release --artifact <binary> --version <version> --run <RUN_PATH>` (does **not** deploy).
+It combines exact and approximate SVD algorithms, a custom binary codec (`CKZ1`), BT.601 color-space bit allocation, an explicit `8x8` 2D-DCT encoder, and a real `libjpeg` baseline so every formula can be inspected and measured against actual byte sizes.
 
-A newly installed scaffold **intentionally fails** CI assurance gates until configured. An empty command is NOT CONFIGURED, never considered a pass. Waivers require human approval, risk description and expiry. The release command still creates a marked `BLOCKED` bundle when evidence is insufficient.
+## Features
 
-## Supported languages
+- **Live Compressor:** Interactive rank-`k` truncation, Auto-`k` binary search (target energy, PSNR, parameter ratio, or exact KB budget), 3-up view (original, compressed, amplified max-channel error map), and an offline drag wipe curtain rendered through `st.iframe`.
+- **`CKZ1` Binary Codec (`math_core/codec.py`):** Per-vector symmetric `int8`/`int16` quantization with a fixed struct header, CRC32 checksum, and bounded streaming `zlib` decompression. Includes a live header inspector and `.ckz` upload decoder.
+- **SVD Algorithms (`math_core/svd_engine.py`):**
+  - Thin SVD via LAPACK Golub-Reinsch (`np.linalg.svd`).
+  - Two-sided Power Iteration with Kahan-Parlett CGS2 double Gram-Schmidt re-orthogonalization.
+  - Randomized truncated SVD (Halko-Martinsson-Tropp 2011) with oversampling and subspace power iterations.
+  - Eckart-Young-Mirsky verification table against random orthonormal rank-`k` projections.
+- **Color Space Lab (`math_core/color_space.py`):** Full-range BT.601 RGB-to-YCbCr conversion with equal-budget rank allocation (`k_Y + k_Cb + k_Cr = 3k`) and real `CKZ1` byte comparisons.
+- **DCT and JPEG Benchmark (`math_core/dct_engine.py`):** Explicit orthonormal `8x8` DCT matrix, ISO/IEC 10918-1 Table K.1/K.2 quantization matrices, band-grouped zigzag `zlib` compression, and a three-curve rate-distortion plot (`CKZ1 SVD`, `Block 2D-DCT`, and real `libjpeg`).
+- **Offline Samples (`math_core/samples.py`):** `Synthetic Landscape`, `Geometric Emblem`, `Typography & Grid`, `Checkerboard & Stripes`, `Zone Plate Chart`, and `White Noise Control`, plus hardened image uploads.
 
-Java, Kotlin, C/C++, Rust and Go share the same assurance engine. See [language setup](docs/assurance/LANGUAGE-SETUP.md), [domain profiles](docs/assurance/PROFILES.md) and `assurance/examples/` for language-specific starting configurations. For mixed-language projects, combine checks using reviewed CI wrappers. Templates are intentionally unconfigured, and ID-AL requirements remain unchanged.
+## Quick Start
 
-## Targeted assurance skills
+Requires Python `3.15+` and [`uv`](https://docs.astral.sh/uv/).
 
-Fifteen mirrored Claude/Codex specialist skills complement the existing five workflow skills: evidence integrity, test quality, threat modeling, concurrency, database integrity, fault injection, property tests, API contracts, supply chain, cryptography, performance, operational recovery, web security Minecraft platform safety and language-specific review. See `docs/assurance/SKILL-CATALOG.md` for triggers and exact skill paths.
+```powershell
+uv sync --locked --python 3.15
+uv run --no-sync streamlit run app.py
+```
 
-**Release integrity:** fingerprint covers common build/dependency files and CI/harness controls; each command log is hashed; verification checks that the reviewed scope stayed unchanged throughout the run; and `build_artifacts` are hashed when the build step completes. Release only accepts an exact declared output whose SHA-256 matches that verified run. Use a clean build and trusted CI. Local file hashes are not an independent supply-chain attestation.
+The app binds locally to `http://127.0.0.1:8501` with XSRF protection enabled.
 
-## Operator quick reference
+## Verification
 
-| Command | Purpose |
-| --- | --- |
-| `python3 tools/assurance.py fingerprint` | Hash current review scope for human attestations and stale-run detection |
-| `python3 tools/assurance.py doctor` | Inspect incomplete config and requirement trace gaps |
-| `python3 tools/assurance.py check --stage dev` | Metadata check while developing |
-| `python3 tools/assurance.py run` | Execute configured build/format/static/unit/integration/coverage/dependency and optional test-quality/mutation/fault checks; write logs and run.json |
-| `python3 tools/assurance.py check --stage pr --run PATH` | Verify critical requirements and test evidence before merge |
-| `python3 tools/assurance.py check --stage release --run PATH` | Full docs/human attestations/provenance readiness check |
-| `python3 tools/assurance.py release --artifact PATH --version V --run RUN_PATH` | Assemble evidence bundle, hash artifact, mark READY or BLOCKED |
-| `python3 -m unittest discover -s tests -v` | Test harness implementation |
+```powershell
+# Standalone theorem verifier (9 checks)
+uv run --no-sync python verify_math.py
 
-## Conventions
+# Export 5 backup PNG figures to figures_out/
+uv run --no-sync python verify_math.py --export-figures
 
-- Canonical ID-AL levels, as written in the attached standard: ID-AL1 critical, ID-AL2 high, ID-AL3 medium, ID-AL4 low.
-- One machine-readable requirement has one trace row; `run:unit` etc. point to real passing steps in a matching, recorded run.
-- A record in `approvals.json` is a human attestation **claim**; verify identity and authority via protected CI/PR policy.
-- We do not infer compliance from a passing executable or code review performed only by an AI agent.
-- Scripts cannot enforce semantic risk decisions, independent review, immutable approvals, or production rollout access; protect these externally.
+# Project checks (format, AST safety + compileall, unit, integration, build)
+uv run --no-sync python tools/project_checks.py format
+uv run --no-sync python tools/project_checks.py static
+uv run --no-sync python tools/project_checks.py unit
+uv run --no-sync python tools/project_checks.py integration
+uv run --no-sync python tools/project_checks.py build
 
-For existing installations, read `UPGRADE-NOTES.md` (schema-2 runs and release artifact binding require migration). See `docs/assurance/SKILL-CATALOG.md`, `docs/assurance/SCHEMA.md`, `docs/assurance/PROFILES.md` and `docs/assurance/templates/`.
+# Full ID-SAS-001 harness run + PR gate
+uv run --no-sync python tools/assurance.py run
+uv run --no-sync python tools/assurance.py check --stage pr --run <RUN_PATH>
+```
+
+Latest measured local output (`verify_math.py`, Python 3.15.2 / NumPy 2.5.5):
+- `sigma_err = 8.88e-16` (2x2 exact matrix)
+- `cgs2_orth = 3.33e-16` (two-sided Power Iteration with CGS2)
+- `err/opt = 1.000751` (Randomized SVD vs Eckart-Young optimum on `Geometric Emblem`, 128x128, `k=16`)
+- `max_frob_gap = 1.82e-12` (Eckart-Young equality)
+- `real_CR = 5.41x` (`CKZ1` int8, `128x128 RGB`, `k=12`)
+
+## GitHub Pages Note
+
+GitHub Pages serves static files only and cannot run a Python Streamlit backend. `.github/workflows/pages.yml` builds and publishes a static verification report (`site/index.html`) containing the live theorem-check output and exported charts using `tools/build_pages.py`.
+
+On **GitHub Pro**, Pages can be published from a **private repository**, though the published site itself is publicly accessible to anyone with the URL (private site access control requires GitHub Enterprise Cloud).
+
+## Project Docs
+
+- [system_design.md](system_design.md) - architecture, module levels, codec layout, threat model
+- [GUIDE.md](GUIDE.md) - 5-minute demo script, formulas, hand-worked 2x2 SVD, references
+- [CONTRIBUTING.md](CONTRIBUTING.md) - setup, checks, and PR rules
+- [SECURITY.md](SECURITY.md) - threat boundaries and vulnerability reporting
+- [CHANGELOG.md](CHANGELOG.md) - release history
+- [docs/assurance/HARNESS-README.md](docs/assurance/HARNESS-README.md) - ID-SAS-001 harness reference
+
+## Authors
+
+- **Raj Patidar** (`@razzpatidar`) - architecture, `CKZ1` codec, security boundaries, UI, CI/CD
+- **Mradul Satsangi** (`@mradulsatsangi`) - mathematical fundamentals (SVD, Eckart-Young, 2D-DCT, BT.601)
+
+## License
+
+MIT License. See [LICENSE](LICENSE).

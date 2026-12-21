@@ -1,3 +1,100 @@
 {
-  "requirements": []
+  "requirements": [
+    {
+      "id": "REQ-MATH-001",
+      "module": "MATH_CORE",
+      "owner": "Mradul Satsangi (@mradulsatsangi)",
+      "shall": "Thin SVD shall produce orthonormal factors (U^T U = I, V^T V = I), non-increasing singular values, and exact reconstruction within 1e-12 relative Frobenius error on finite matrices."
+    },
+    {
+      "id": "REQ-MATH-002",
+      "module": "MATH_CORE",
+      "owner": "Mradul Satsangi (@mradulsatsangi)",
+      "shall": "Two-sided Power Iteration with CGS2 double Gram-Schmidt re-orthogonalization and deflation shall match reference top-k singular values (1e-6), rank-k reconstruction (1e-7), and factor orthogonality (1e-12) without forming A^T A, recording per-mode convergence residuals."
+    },
+    {
+      "id": "REQ-MATH-003",
+      "module": "MATH_CORE",
+      "owner": "Mradul Satsangi (@mradulsatsangi)",
+      "shall": "Truncated rank-k raw reconstruction error shall match Eckart-Young-Mirsky (Frobenius sqrt(sum_{i>k} sigma_i^2) and spectral sigma_{k+1}) within 1e-10 strictly inside the SVD transform domain and shall not exceed random orthonormal rank-k projections."
+    },
+    {
+      "id": "REQ-MATH-004",
+      "module": "MATH_CORE",
+      "owner": "Mradul Satsangi (@mradulsatsangi)",
+      "shall": "Break-even threshold shall use exact integer arithmetic k_save_max = (m*n - 1) // (m + n + 1) such that parameter CR is strictly > 1 for k <= k_save_max and <= 1 otherwise; Auto-k shall use O(log r) binary/searchsorted search including exact CKZ1 max_kb sizing."
+    },
+    {
+      "id": "REQ-MATH-005",
+      "module": "MATH_CORE",
+      "owner": "Mradul Satsangi (@mradulsatsangi)",
+      "shall": "The 8x8 DCT matrix D shall satisfy ||D^T D - I||_inf < 1e-12; block DCT with edge-replicate padding shall support Table K.1/K.2 luminance/chroma quantization, band-grouped zigzag zlib coding, non-multiple-of-8 dimensions, exact inverse (<1e-10), and a real libjpeg comparison baseline."
+    },
+    {
+      "id": "REQ-MATH-006",
+      "module": "MATH_CORE",
+      "owner": "Mradul Satsangi (@mradulsatsangi)",
+      "shall": "Full-range BT.601 RGB-to-YCbCr transforms shall round-trip within 1e-10, and equal-budget rank allocation shall preserve k_Y + k_Cb + k_Cr == total_k_sum with every channel clamped in [1, max_rank]."
+    },
+    {
+      "id": "REQ-MATH-007",
+      "module": "MATH_CORE",
+      "owner": "Mradul Satsangi (@mradulsatsangi)",
+      "shall": "Pure-NumPy metrics shall compute float64 MSE/RMSE/PSNR (+inf when MSE == 0), max_abs_err, handle images smaller than the default 11x11 SSIM window, return 1.0 for identical/constant images, and separate displayed image metrics from transform-domain SVD norm checks."
+    },
+    {
+      "id": "REQ-MATH-008",
+      "module": "MATH_CORE",
+      "owner": "Mradul Satsangi (@mradulsatsangi)",
+      "shall": "Randomized truncated SVD (Halko-Martinsson-Tropp 2011) with oversampling and subspace power iterations shall return orthonormal factors (<1e-11), recover exact low-rank matrices (<1e-10 Frobenius error), and stay within 1% of the optimal Eckart-Young residual with top-8 singular values accurate to 1e-4 relative error on structured images."
+    },
+    {
+      "id": "REQ-CODEC-001",
+      "module": "MATH_CORE",
+      "owner": "Raj Patidar (@razzpatidar)",
+      "shall": "The CKZ1 binary codec shall pack truncated SVD using per-vector symmetric int8/int16 quantization, fixed struct header, CRC32 checksum, and zlib level-9 compression, decoding back valid shapes, finite values, and honest byte counts/BPP."
+    },
+    {
+      "id": "DERIVED-MATH-001",
+      "module": "MATH_CORE",
+      "owner": "Mradul Satsangi (@mradulsatsangi)",
+      "shall": "Zero/constant matrices, 1x1 edge cases, and clipping perturbations shall never emit NaN or ZeroDivisionError; generated sample buffers shall be read-only to prevent cache mutation."
+    },
+    {
+      "id": "SEC-INPUT-001",
+      "module": "INPUT_BOUNDARY",
+      "owner": "Raj Patidar (@razzpatidar)",
+      "shall": "Image upload loader shall enforce max upload bytes (15 MB), format allowlist (PNG, JPEG, BMP, WEBP), pixel cap (25 MP), restore Pillow global pixel limit in finally, EXIF transpose, RGBA-to-RGB white compositing, and fail closed with user-safe error messages."
+    },
+    {
+      "id": "SEC-CODEC-001",
+      "module": "MATH_CORE",
+      "owner": "Raj Patidar (@razzpatidar)",
+      "shall": "The CKZ1 decoder shall validate magic/version/mode/dims/ranks/archive bounds before decompression, inflate via bounded streaming zlib.decompressobj, reject length mismatches and trailing bytes, verify CRC32, and reject negative/non-finite scales or singular values."
+    },
+    {
+      "id": "SEC-UI-001",
+      "module": "INPUT_BOUNDARY",
+      "owner": "Raj Patidar (@razzpatidar)",
+      "shall": "Inline Wipe Curtain HTML/JS shall embed only server-generated base64 PNG data URLs, interpolate zero unescaped filenames or user text, make zero external network requests, and run under loopback binding (127.0.0.1) with Streamlit XSRF protection enabled."
+    },
+    {
+      "id": "REQ-UI-001",
+      "module": "APP_UI",
+      "owner": "Raj Patidar (@razzpatidar)",
+      "shall": "UI shall route lazily so only the active tab executes per rerun, key cache entries by SHA-256, preserve rank k across color-mode switches on the same image, and clamp k into [1, max_rank] when image or resolution changes."
+    },
+    {
+      "id": "REQ-PERF-001",
+      "module": "APP_UI",
+      "owner": "Raj Patidar (@razzpatidar)",
+      "shall": "Performance checks shall measure 320x320 thin SVD, cached reconstruction, and 3-way RD sweep (CKZ1 SVD, block DCT, real JPEG) using fixed synthetic workloads with warmup and repeated samples without claiming portable wall-clock guarantees."
+    },
+    {
+      "id": "OPS-BUILD-001",
+      "module": "BUILD_VERIFY",
+      "owner": "Raj Patidar (@razzpatidar)",
+      "shall": "tools/project_checks.py shall execute real subprocess checks without shell expansion or ignored failures, forbid pickle imports and allow_pickle=True/shell=True in runtime code, and produce a reproducible dist/chitrakala.zip matching build_artifacts."
+    }
+  ]
 }

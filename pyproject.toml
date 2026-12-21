@@ -1,0 +1,19 @@
+[project]
+name = "chitrakala"
+version = "1.0.0"
+description = "ChitraKala - Matrix Image Compression Lab (SVD and 2D-DCT) for IIST Math Solvathon 2026"
+authors = [
+    { name = "Raj Patidar" },
+    { name = "Mradul Satsangi" },
+]
+readme = "system_design.md"
+requires-python = ">=3.15"
+dependencies = [
+    "numpy>=2.5.5,<3",
+    "pillow>=13.0.0,<14",
+    "matplotlib>=3.11.2,<4",
+    "streamlit>=1.68.0,<2",
+]
+
+[tool.uv]
+package = false

@@ -1,3 +1,123 @@
 {
-  "traceability": []
+  "traceability": [
+    {
+      "requirement": "REQ-MATH-001",
+      "implementation": ["math_core/svd_engine.py"],
+      "tests": ["tests/test_svd_math.py"],
+      "evidence": ["run:unit"],
+      "status": "verified"
+    },
+    {
+      "requirement": "REQ-MATH-002",
+      "implementation": ["math_core/svd_engine.py"],
+      "tests": ["tests/test_svd_math.py"],
+      "evidence": ["run:unit"],
+      "status": "verified"
+    },
+    {
+      "requirement": "REQ-MATH-003",
+      "implementation": ["math_core/svd_engine.py"],
+      "tests": ["tests/test_svd_math.py", "tests/test_properties.py"],
+      "evidence": ["run:unit"],
+      "status": "verified"
+    },
+    {
+      "requirement": "REQ-MATH-004",
+      "implementation": ["math_core/svd_engine.py"],
+      "tests": ["tests/test_svd_math.py", "tests/test_properties.py"],
+      "evidence": ["run:unit"],
+      "status": "verified"
+    },
+    {
+      "requirement": "REQ-MATH-005",
+      "implementation": ["math_core/dct_engine.py"],
+      "tests": ["tests/test_dct_color.py"],
+      "evidence": ["run:unit"],
+      "status": "verified"
+    },
+    {
+      "requirement": "REQ-MATH-006",
+      "implementation": ["math_core/color_space.py"],
+      "tests": ["tests/test_dct_color.py", "tests/test_properties.py"],
+      "evidence": ["run:unit"],
+      "status": "verified"
+    },
+    {
+      "requirement": "REQ-MATH-007",
+      "implementation": ["math_core/metrics.py"],
+      "tests": ["tests/test_metrics.py"],
+      "evidence": ["run:unit"],
+      "status": "verified"
+    },
+    {
+      "requirement": "REQ-MATH-008",
+      "implementation": ["math_core/svd_engine.py"],
+      "tests": ["tests/test_svd_math.py"],
+      "evidence": ["run:unit"],
+      "status": "verified"
+    },
+    {
+      "requirement": "REQ-CODEC-001",
+      "implementation": ["math_core/codec.py"],
+      "tests": ["tests/test_codec_security.py"],
+      "evidence": ["run:unit"],
+      "status": "verified"
+    },
+    {
+      "requirement": "DERIVED-MATH-001",
+      "implementation": ["math_core/svd_engine.py", "math_core/metrics.py", "math_core/samples.py"],
+      "tests": ["tests/test_properties.py", "tests/test_metrics.py"],
+      "evidence": ["run:unit"],
+      "status": "verified"
+    },
+    {
+      "requirement": "SEC-INPUT-001",
+      "implementation": ["math_core/samples.py"],
+      "tests": ["tests/test_codec_security.py"],
+      "evidence": ["run:unit"],
+      "status": "verified"
+    },
+    {
+      "requirement": "SEC-CODEC-001",
+      "implementation": ["math_core/codec.py"],
+      "tests": ["tests/test_codec_security.py"],
+      "evidence": ["run:unit"],
+      "status": "verified"
+    },
+    {
+      "requirement": "SEC-UI-001",
+      "implementation": ["ui/wipe.py"],
+      "tests": ["tests/test_codec_security.py", "tests/test_integration.py"],
+      "evidence": ["run:unit", "run:integration"],
+      "status": "verified"
+    },
+    {
+      "requirement": "REQ-UI-001",
+      "implementation": [
+        "app.py",
+        "ui/tabs/compressor.py",
+        "ui/tabs/svd_engine_tab.py",
+        "ui/tabs/color_tab.py",
+        "ui/tabs/dct_tab.py",
+        "ui/tabs/viva_tab.py"
+      ],
+      "tests": ["tests/test_integration.py"],
+      "evidence": ["run:integration"],
+      "status": "verified"
+    },
+    {
+      "requirement": "REQ-PERF-001",
+      "implementation": ["math_core/svd_engine.py", "math_core/dct_engine.py"],
+      "tests": ["tests/test_integration.py"],
+      "evidence": ["run:integration"],
+      "status": "verified"
+    },
+    {
+      "requirement": "OPS-BUILD-001",
+      "implementation": ["tools/project_checks.py", "verify_math.py"],
+      "tests": ["tests/test_integration.py"],
+      "evidence": ["run:build", "run:static", "run:unit", "run:integration"],
+      "status": "verified"
+    }
+  ]
 }

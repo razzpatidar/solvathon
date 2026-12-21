@@ -1,24 +1,132 @@
 {
   "schema": 1,
-  "project": "UNCONFIGURED",
-  "release_owner": "UNCONFIGURED",
-  "runtime_version": "UNCONFIGURED",
-  "dependency_lock_hash": "NOT_RECORDED",
+  "project": "ChitraKala",
+  "release_owner": "Raj Patidar (@razzpatidar)",
+  "runtime_version": "Python 3.15.2; uv 0.13.10; NumPy 2.5.5 / Pillow 13.0.0 / Matplotlib 3.11.2 / Streamlit 1.68.0 (see uv.lock)",
+  "dependency_lock_hash": "TRACKED_IN_UV_LOCK",
   "migration_version": "NONE",
-  "configuration_version": "UNCONFIGURED",
-  "timeout_seconds": 1800,
-  "modules": [],
+  "configuration_version": "chitrakala-v1",
+  "timeout_seconds": 600,
+  "modules": [
+    {
+      "id": "MATH_CORE",
+      "level": "ID-AL2",
+      "paths": [
+        "math_core/__init__.py",
+        "math_core/types.py",
+        "math_core/svd_engine.py",
+        "math_core/codec.py",
+        "math_core/dct_engine.py",
+        "math_core/color_space.py",
+        "math_core/metrics.py"
+      ],
+      "integration_required": true,
+      "security_sensitive": true,
+      "mutation_sensitive": true,
+      "branch_coverage_min": null
+    },
+    {
+      "id": "INPUT_BOUNDARY",
+      "level": "ID-AL2",
+      "paths": [
+        "math_core/samples.py",
+        "ui/wipe.py"
+      ],
+      "integration_required": true,
+      "security_sensitive": true,
+      "mutation_sensitive": false,
+      "branch_coverage_min": null
+    },
+    {
+      "id": "BUILD_VERIFY",
+      "level": "ID-AL2",
+      "paths": [
+        "verify_math.py",
+        "tools/project_checks.py",
+        "pyproject.toml",
+        "requirements.txt",
+        "uv.lock"
+      ],
+      "integration_required": false,
+      "security_sensitive": false,
+      "mutation_sensitive": false,
+      "branch_coverage_min": null
+    },
+    {
+      "id": "APP_UI",
+      "level": "ID-AL3",
+      "paths": [
+        "app.py",
+        "ui/__init__.py",
+        "ui/charts.py",
+        "ui/tabs/*"
+      ],
+      "integration_required": true,
+      "security_sensitive": false,
+      "mutation_sensitive": false,
+      "branch_coverage_min": null
+    },
+    {
+      "id": "UI_THEME",
+      "level": "ID-AL4",
+      "paths": [
+        "ui/styles.py",
+        ".streamlit/config.toml"
+      ],
+      "integration_required": false,
+      "security_sensitive": false,
+      "mutation_sensitive": false,
+      "branch_coverage_min": null
+    }
+  ],
   "checks": {
-    "build": [],
-    "format": [],
-    "static": [],
-    "unit": [],
-    "integration": [],
+    "build": [
+      "uv",
+      "run",
+      "--no-sync",
+      "python",
+      "tools/project_checks.py",
+      "build"
+    ],
+    "format": [
+      "uv",
+      "run",
+      "--no-sync",
+      "python",
+      "tools/project_checks.py",
+      "format"
+    ],
+    "static": [
+      "uv",
+      "run",
+      "--no-sync",
+      "python",
+      "tools/project_checks.py",
+      "static"
+    ],
+    "unit": [
+      "uv",
+      "run",
+      "--no-sync",
+      "python",
+      "tools/project_checks.py",
+      "unit"
+    ],
+    "integration": [
+      "uv",
+      "run",
+      "--no-sync",
+      "python",
+      "tools/project_checks.py",
+      "integration"
+    ],
     "coverage": [],
     "dependency": [],
     "test_quality": [],
     "mutation": [],
     "fault": []
   },
-  "build_artifacts": []
+  "build_artifacts": [
+    "dist/chitrakala.zip"
+  ]
 }
