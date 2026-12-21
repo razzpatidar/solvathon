@@ -30,6 +30,47 @@ uv run --no-sync streamlit run app.py
 
 The app binds locally to `http://127.0.0.1:8501` with XSRF protection enabled.
 
+## How to Use
+
+1. Open the app (locally at `http://127.0.0.1:8501` or via your deployed Streamlit URL).
+2. In the left sidebar under **Input Image**:
+   - Choose **Built-in Sample** to pick one of the 6 test images (`Synthetic Landscape`, `Geometric Emblem`, `Typography & Grid`, `Checkerboard & Stripes`, `Zone Plate Chart`, `White Noise Control`).
+   - Or choose **Upload Image** and upload a `PNG`, `JPEG`, `BMP`, or `WEBP` file (up to 15 MB, 25 MP cap).
+   - Pick a **Working resolution** (`128` to `512` px; `320` px is the default for responsive sliders) and a **Color space** (`RGB`, `YCbCr`, or `Grayscale`).
+3. Use the 5 tabs across the top:
+   - **Live Compressor:** Drag the **Rank k** slider, toggle **Wipe Curtain** to drag the before/after split, expand **Auto-k optimizer** to solve for a target energy, PSNR, parameter ratio, or exact `.ckz` KB budget, and switch **Storage / decode mode** to compare `int8`/`int16` `.ckz` against raw float sizes. Expand **CKZ1 Binary Container Inspector & Live File Decoder** to inspect the header/CRC32 or re-upload a downloaded `.ckz` file to decode it back.
+   - **SVD Math Engine:** Inspect singular-value decay, step through single rank-1 layers and the first 5 cumulative thumbnails, verify the Eckart-Young table against random rank-`k` baselines, and click **Run 3-Way Benchmark** to compare Golub-Reinsch, two-sided Power Iteration (CGS2), and Randomized SVD.
+   - **RGB vs YCbCr:** Keep total rank budget fixed (`K = 3k`) and drag luminance share from `33%` to `80%` to compare PSNR, SSIM, and actual `CKZ1` bytes.
+   - **SVD vs 2D-DCT:** Pick a quality tier to compare `CKZ1 SVD`, `8x8 Block DCT` (band-grouped zigzag `zlib`), and real `libjpeg` side by side alongside the 3-curve rate-distortion plot and 64 DCT basis tiles.
+   - **Derivations & Viva:** Reference equations, complexity table, and common Q&A.
+4. Use sidebar **Quick Presets** (`k = 5`, `95% Energy`, `k_max`, `Reset`) and **Exports** to download the current `.ckz` file or reconstructed `.png`.
+
+## Deployment
+
+### Streamlit Community Cloud (Primary)
+
+1. Open https://share.streamlit.io and sign in with GitHub (`razzpatidar`).
+2. Click **Create app**, select repository `razzpatidar/solvathon`, branch `main`, and main file `app.py`.
+3. Open **Advanced settings** and set **Python version** to **`3.15`** (the default is `3.12`).
+4. Click **Deploy**. Packages are installed from `requirements.txt`, and pushes to `main` redeploy automatically.
+
+### Docker (Backup / PaaS)
+
+`Dockerfile` uses a multi-stage `python:3.15-slim` image with `uv 0.13.10`, locked installs from `uv.lock`, a non-root user (`appuser`), and a healthcheck against `/_stcore/health`.
+
+```powershell
+# Build image
+docker build -t chitrakala:1.0.0 .
+
+# Run locally on port 8501
+docker run --rm -p 8501:8501 chitrakala:1.0.0
+
+# Optional custom port (matches PaaS hosts that inject PORT)
+docker run --rm -e PORT=8080 -p 8080:8080 chitrakala:1.0.0
+```
+
+Open `http://127.0.0.1:8501` (or your mapped host port). The container overrides the `127.0.0.1` loopback bind from `.streamlit/config.toml` with `0.0.0.0` at startup so container networking and platform health checks work cleanly.
+
 ## Verification
 
 ```powershell
