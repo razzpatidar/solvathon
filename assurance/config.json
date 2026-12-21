@@ -56,7 +56,7 @@
       "id": "APP_UI",
       "level": "ID-AL3",
       "paths": [
-        "app.py",
+        "streamlit_app.py",
         "ui/__init__.py",
         "ui/charts.py",
         "ui/tabs/*"

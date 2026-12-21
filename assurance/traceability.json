@@ -94,7 +94,7 @@
     {
       "requirement": "REQ-UI-001",
       "implementation": [
-        "app.py",
+        "streamlit_app.py",
         "ui/tabs/compressor.py",
         "ui/tabs/svd_engine_tab.py",
         "ui/tabs/color_tab.py",

@@ -13,12 +13,12 @@ uv sync --locked --python 3.15
 Launch the app locally:
 
 ```powershell
-uv run --no-sync streamlit run app.py
+uv run --no-sync streamlit run streamlit_app.py
 ```
 
 ## Before Opening a Pull Request
 
-1. Keep mathematical logic in `math_core/` and UI orchestration in `app.py` / `ui/`. Do not put numerical algorithms inside Streamlit callbacks.
+1. Keep mathematical logic in `math_core/` and UI orchestration in `streamlit_app.py` / `ui/`. Do not put numerical algorithms inside Streamlit callbacks.
 2. Run all local verification checks:
 
 ```powershell

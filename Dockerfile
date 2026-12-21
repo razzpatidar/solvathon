@@ -32,7 +32,7 @@ COPY --from=builder --chown=appuser:appgroup /app/.venv /app/.venv
 COPY --chown=appuser:appgroup .streamlit ./.streamlit
 COPY --chown=appuser:appgroup math_core ./math_core
 COPY --chown=appuser:appgroup ui ./ui
-COPY --chown=appuser:appgroup app.py verify_math.py ./
+COPY --chown=appuser:appgroup streamlit_app.py verify_math.py ./
 
 USER appuser
 
@@ -42,4 +42,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
     CMD python -c "import os, urllib.request; p = os.environ.get('PORT', '8501'); urllib.request.urlopen(f'http://127.0.0.1:{p}/_stcore/health', timeout=4)"
 
 # Override local loopback bind (127.0.0.1 in config.toml) for container networking.
-CMD ["sh", "-c", "exec streamlit run app.py --server.address=0.0.0.0 --server.port=${PORT:-8501} --server.headless=true"]
+CMD ["sh", "-c", "exec streamlit run streamlit_app.py --server.address=0.0.0.0 --server.port=${PORT:-8501} --server.headless=true"]

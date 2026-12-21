@@ -13,7 +13,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME_FILES_ROOTS = ("math_core", "ui")
-RUNTIME_SINGLETONS = ("app.py", "verify_math.py")
+RUNTIME_SINGLETONS = ("streamlit_app.py", "verify_math.py")
 DIST_PATH = ROOT / "dist" / "chitrakala.zip"
 
 
@@ -44,7 +44,7 @@ def _check_build() -> None:
     DIST_PATH.parent.mkdir(parents=True, exist_ok=True)
     include_paths: list[Path] = []
     for name in (
-        "app.py",
+        "streamlit_app.py",
         "verify_math.py",
         "pyproject.toml",
         "requirements.txt",
@@ -97,7 +97,7 @@ def _check_format() -> None:
 
 def _check_static() -> None:
     py_exe = sys.executable
-    _run(py_exe, "-m", "compileall", "-q", "math_core", "ui", "tests", "tools", "app.py", "verify_math.py")
+    _run(py_exe, "-m", "compileall", "-q", "math_core", "ui", "tests", "tools", "streamlit_app.py", "verify_math.py")
 
     # AST security check on runtime source: forbid allow_pickle=True and shell=True.
     runtime_files = _iter_py_files(include_tests=False, include_tools=False)

@@ -25,7 +25,7 @@ Requires Python `3.15+` and [`uv`](https://docs.astral.sh/uv/).
 
 ```powershell
 uv sync --locked --python 3.15
-uv run --no-sync streamlit run app.py
+uv run --no-sync streamlit run streamlit_app.py
 ```
 
 The app binds locally to `http://127.0.0.1:8501` with XSRF protection enabled.
@@ -49,10 +49,14 @@ The app binds locally to `http://127.0.0.1:8501` with XSRF protection enabled.
 
 ### Streamlit Community Cloud (Primary)
 
-1. Open https://share.streamlit.io and sign in with GitHub (`razzpatidar`).
-2. Click **Create app**, select repository `razzpatidar/solvathon`, branch `main`, and main file `app.py`.
+1. Open https://share.streamlit.io and sign in with GitHub.
+2. Click **Create app**, select repository `<github-username>/<repo-name>`, branch `main`, and main file `streamlit_app.py`.
 3. Open **Advanced settings** and set **Python version** to **`3.15`** (the default is `3.12`).
 4. Click **Deploy**. Packages are installed from `requirements.txt`, and pushes to `main` redeploy automatically.
+
+Once deployed, you will have two separate URLs:
+- Live interactive app: `https://<your-app>.streamlit.app`
+- Static CI verification report (GitHub Pages): `https://<github-username>.github.io/<repo-name>/`
 
 ### Docker (Backup / PaaS)
 
@@ -105,6 +109,24 @@ GitHub Pages serves static files only and cannot run a Python Streamlit backend.
 
 On **GitHub Pro**, Pages can be published from a **private repository**, though the published site itself is publicly accessible to anyone with the URL (private site access control requires GitHub Enterprise Cloud).
 
+## Repository Layout
+
+```text
+.
+|-- .github/workflows/       ci.yml (tests & PR gate), pages.yml (static report)
+|-- .streamlit/config.toml   light theme, loopback bind, XSRF enabled
+|-- math_core/               SVD, CKZ1 codec, DCT, BT.601, metrics, samples
+|-- ui/                      styles, charts, offline wipe curtain, 5 tabs
+|-- tests/                   unit, property, security, and AppTest integration tests
+|-- tools/                   assurance harness, project checks, Pages builder
+|-- assurance/               ID-SAS-001 config, requirements, traceability
+|-- streamlit_app.py         main Streamlit entrypoint
+|-- verify_math.py           standalone 9-check theorem verifier
+|-- Dockerfile               multi-stage container backup (non-root)
+|-- renovate.json            dependency and GitHub Actions update config
+`-- pyproject.toml / uv.lock / requirements.txt
+```
+
 ## Project Docs
 
 - [system_design.md](system_design.md) - architecture, module levels, codec layout, threat model
@@ -116,8 +138,8 @@ On **GitHub Pro**, Pages can be published from a **private repository**, though 
 
 ## Authors
 
-- **Raj Patidar** (`@razzpatidar`) - architecture, `CKZ1` codec, security boundaries, UI, CI/CD
-- **Mradul Satsangi** (`@mradulsatsangi`) - mathematical fundamentals (SVD, Eckart-Young, 2D-DCT, BT.601)
+- **<Author 1>** (`@<github-username>`) - architecture, `CKZ1` codec, security boundaries, UI, CI/CD
+- **<Author 2>** (`@<collaborator-username>`) - mathematical fundamentals (SVD, Eckart-Young, 2D-DCT, BT.601)
 
 ## License
 
